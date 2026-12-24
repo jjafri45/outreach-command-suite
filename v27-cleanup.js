@@ -38,9 +38,12 @@
     storage: localStorage,
     key: config.ONBOARDED_KEY,
     onClear() {
-      data = [];
-      activities = {};
-      nextId = 1;
+      data = data.filter((row) => {
+        if (!(row.tags || []).includes('Sample data')) return true;
+        delete activities[row.id];
+        return false;
+      });
+      if (!data.length) nextId = 1;
       saveData(data);
       saveActivities(activities);
       render();
