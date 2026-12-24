@@ -751,8 +751,19 @@
       [hidden] { display: none !important; }
     }
   .setup{padding:16px;background:#241c36;border-radius:12px;margin:16px 0;font-size:14px;line-height:1.5}.setup summary{cursor:pointer;font-weight:600}.setup input{max-width:100%;margin-bottom:10px}.setup p{margin:10px 0}.setup #nextInvoice{width:100px}.sidebar{background:#100c1b;--panel:#20182f;--input:#100b1c;--accent:#9270dc;--accent-2:#6941ae}.sidebar h1{font-family:Georgia,serif}.action-btn{background:#7046b6} @media print{.setup{display:none!important}}</style>
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../theme.css?v=studio6">
+<style>html:not(.ll-open) body>:not(#llGate){display:none!important}html:not(.ll-open) body{background:#fcfaf5!important}</style>
 </head>
-<body>
+<body class="llDoc">
+<div id="llGate"><form autocomplete="off">
+<img src="../studio-logo.webp" alt="Literary Lab Studio" width="88">
+<h1>Literary Lab Studio</h1><p></p>
+<label>PIN<input type="password" id="llPin" inputmode="numeric" minlength="8" maxlength="16" pattern="[0-9]{8,16}" required autocomplete="off"></label>
+<label>Confirm PIN<input type="password" id="llRepeat" inputmode="numeric" minlength="8" maxlength="16" pattern="[0-9]{8,16}" autocomplete="off"></label>
+<div role="status" aria-live="polite"></div><button type="submit">Open</button>
+</form></div>
   <div class="app">
     <aside class="sidebar">
       <div class="brand">
@@ -771,7 +782,7 @@
         <button class="secondary-btn" id="resetBtn" type="button">New Invoice</button>
       </div>
 
-      <p class="sequence-help">Numbers are reserved when you save, not when you refresh. Re-export the same invoice without changing its number, or choose New Invoice to start the next one. Use the same browser and file location to keep the series.</p>
+      <p class="sequence-help">Numbers are reserved when you save, not when you refresh. Re-export the same invoice without changing its number, or choose New Invoice to start the next one. Use the same browser and device to keep the series.</p>
       <div id="sequenceStatus" class="sequence-status" role="status"></div>
       <details class="setup" id="setup"><summary>Invoice settings</summary><p>Choose the original Literary Lab Invoice Generator HTML to use your sender, bank and PayPal details. They stay in this browser. Use a trusted device only.</p><input type="file" id="original" accept=".html,.htm"><p id="paymentState" role="status"></p><button class="secondary-btn" type="button" id="forget">Remove saved details</button><p>Moving from another browser? Set the next unused invoice number before saving.</p><label>Next number <input type="number" id="nextInvoice" min="23" step="1"></label> <button type="button" class="secondary-btn" id="setNumber">Set number</button></details><form id="invoiceForm">
         <section class="form-card">
@@ -979,7 +990,7 @@
     </div>
   </template>
 
-  <script>
+  <script type="text/ll-locked">
     (function () {
       const form = document.getElementById("invoiceForm");
       const lineItemsContainer = document.getElementById("lineItems");
@@ -990,7 +1001,7 @@
 
       const profileKey = 'llInvoicePaymentV1';
       let profile;
-      try { profile = JSON.parse(localStorage.getItem(profileKey)); } catch {}
+      try { profile = JSON.parse(llStore.getItem(profileKey)); } catch {}
       const defaults = {senderBusiness:'Literary Lab Studio',senderName:'',senderEmail:'hello@literarylabstudio.com',senderPhone:'',senderAddress:'Karachi, Pakistan'};
       let sender = profile?.sender || defaults, bank = profile?.bank || null;
 
@@ -1005,8 +1016,8 @@
       let working = false;
       const status = document.getElementById("sequenceStatus");
       function nextNumber() {
-        const n = Number(localStorage.getItem(numberKey));
-        const legacy = Number(localStorage.getItem("invoiceGeneratorCounter"));
+        const n = Number(llStore.getItem(numberKey));
+        const legacy = Number(llStore.getItem("invoiceGeneratorCounter"));
         return Math.max(minNumber, Number.isSafeInteger(n) ? n : 0, Number.isSafeInteger(legacy) ? legacy : 0);
       }
       function formattedNumber(n) { return "INV-" + String(n).padStart(3, "0"); }
@@ -1269,7 +1280,7 @@
           if (activeNumber === null) {
             const reserve = () => {
               const n = nextNumber();
-              localStorage.setItem(numberKey, String(n + 1));
+              llStore.setItem(numberKey, String(n + 1));
               activeNumber = n;
             };
             if (navigator.locks) await navigator.locks.request(numberKey, reserve);
@@ -1343,6 +1354,7 @@
         updatePreview();
       }
       displayProfile();
+      window.addEventListener('ll-profile',()=>{profile=JSON.parse(llStore.getItem(profileKey));displayProfile()});
       byId('original').onchange=async e=>{
         const file=e.target.files[0];if(!file)return;
         try {
@@ -1355,15 +1367,15 @@
             paypal:source.match(/href="(https:\/\/www\.paypal\.me\/[\w.-]+)"/)[1],
             qr:source.match(/class="payment-qr" src="(data:image\/jpeg;base64,[A-Za-z0-9+/=]+)"/)[1]};
           if(!/^\d{9}$/.test(saved.bank.routing)||!/^\d+$/.test(saved.bank.account))throw Error();
-          localStorage.setItem(profileKey,JSON.stringify(saved));profile=saved;displayProfile();
+          await llStore.setItem(profileKey,JSON.stringify(saved));profile=saved;displayProfile();
         }catch{byId('paymentState').textContent='Could not import. Choose the original invoice HTML and allow browser storage.';}
         e.target.value='';
       };
-      byId('forget').onclick=()=>{localStorage.removeItem(profileKey);profile=null;displayProfile();};
+      byId('forget').onclick=()=>{llStore.removeItem(profileKey);profile=null;displayProfile();};
       byId('setNumber').onclick=()=>{
         const n=byId('nextInvoice').valueAsNumber;
         if(activeNumber!==null || !Number.isSafeInteger(n) || n<nextNumber()){status.textContent='Use New Invoice first and choose '+nextNumber()+' or higher.';return;}
-        localStorage.setItem(numberKey,String(n));showNumber();updatePreview();status.textContent='Next invoice: '+formattedNumber(n);
+        llStore.setItem(numberKey,String(n));showNumber();updatePreview();status.textContent='Next invoice: '+formattedNumber(n);
       };
       const params=new URLSearchParams(location.hash.slice(1)||location.search);
       if(params.get('source')==='outreach-command'){
@@ -1377,5 +1389,6 @@
 
     })();
   </script>
+<script src="../src/lock.js?v=2"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/png" href="studio-mark.png">
+<link rel="icon" type="image/webp" href="studio-logo.webp">
 
 <title>Outreach | Literary Lab Studio</title>
 <style>
@@ -1388,15 +1388,26 @@ tbody tr:hover{background:#162033;}
 }
 
 </style>
-<link rel="stylesheet" href="theme.css?v=studio3">
+
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="theme.css?v=studio6">
+<style>html:not(.ll-open) body>:not(#llGate){display:none!important}html:not(.ll-open) body{background:#fcfaf5!important}</style>
 </head>
-<body>
+<body class="llCRM">
+<div id="llGate"><form autocomplete="off">
+<img src="studio-logo.webp" alt="Literary Lab Studio" width="88">
+<h1>Literary Lab Studio</h1><p></p>
+<label>PIN<input type="password" id="llPin" inputmode="numeric" minlength="8" maxlength="16" pattern="[0-9]{8,16}" required autocomplete="off"></label>
+<label>Confirm PIN<input type="password" id="llRepeat" inputmode="numeric" minlength="8" maxlength="16" pattern="[0-9]{8,16}" autocomplete="off"></label>
+<label id="llFile">Original invoice HTML (optional)<input type="file" id="setupInvoice" accept=".html"></label><div role="status" aria-live="polite"></div><button type="submit">Open</button>
+</form></div>
 <div class="wrap">
 <div class="app-shell">
 
 <!-- SIDEBAR -->
 <aside class="sidebar">
-  <div class="brand"><img src="studio-mark.png" width="34" height="43" alt=""><div class="brand-name">Literary Lab Studio<small>Outreach</small></div></div>
+  <div class="brand"><img src="studio-logo.webp" width="58" height="52" alt=""><div class="brand-name">Literary Lab Studio<small>Outreach</small></div></div>
   <nav class="nav" aria-label="Sections">
     <a class="active" href="#" data-page="dashboard"><span class="nav-icon">⌂</span><span class="nav-label">Dashboard</span><span class="nav-badge" id="navBadgeFollowup" style="display:none">0</span></a>
     <a href="#" data-page="ledger"><span class="nav-icon">▦</span><span class="nav-label">Prospects</span></a>
@@ -1577,7 +1588,7 @@ tbody tr:hover{background:#162033;}
       <button class="btn btn-primary" id="addBtnPipeline">+ Add Prospect</button>
     </div>
   </div>
-  <div class="kanban-board" id="kanbanBoard"></div>
+  <div class="llFlows" role="group" aria-label="Lead direction"><button type="button" data-flow="All">All</button><button type="button" data-flow="Inbound">Inbound</button><button type="button" data-flow="Outbound">Outbound</button><button type="button" data-flow="Unclassified">Unclassified</button></div><div class="kanban-board" id="kanbanBoard"></div>
 </div>
 
 <!-- ═══ PAGE: ACCOUNTS ═══ -->
@@ -1615,8 +1626,8 @@ tbody tr:hover{background:#162033;}
   </div>
 
   <!-- BULK ACTION BAR -->
-  <div class="bulk-bar" id="bulkBar">
-    <span class="bulk-count" id="bulkCount">0 selected</span>
+  <div class="llFlows" role="group" aria-label="Lead direction"><button type="button" data-flow="All">All</button><button type="button" data-flow="Inbound">Inbound</button><button type="button" data-flow="Outbound">Outbound</button><button type="button" data-flow="Unclassified">Unclassified</button></div><div class="bulk-bar" id="bulkBar">
+    <span class="bulk-count" id="bulkCount">0 selected</span><button type="button" class="btn btn-sm" data-assign="Inbound">Mark inbound</button><button type="button" class="btn btn-sm" data-assign="Outbound">Mark outbound</button>
     <div class="bulk-sep"></div>
     <div class="bulk-status-wrap">
       <span style="font-size:11px;font-weight:600;color:#6d6258;">Change status to:</span>
@@ -1904,7 +1915,7 @@ tbody tr:hover{background:#162033;}
           <label class="form-label" for="f-nextFollowup">Next Follow-up</label>
           <input class="form-input" type="date" id="f-nextFollowup">
         </div>
-        <div class="form-col">
+        <div class="form-col"><label class="form-label" for="f-direction">Lead direction</label><select class="form-select" id="f-direction"><option value="Inbound">Inbound · They contacted us</option><option value="Outbound">Outbound · We contacted them</option><option value="Unclassified">Unclassified</option></select></div><div class="form-col">
           <label class="form-label" for="f-source">Lead Source <span class="opt">(optional)</span></label>
           <input class="form-input" type="text" id="f-source" placeholder="LinkedIn / Referral / Event">
         </div>
@@ -1970,7 +1981,7 @@ tbody tr:hover{background:#162033;}
           <div class="form-section-label">Contact</div>
           <div class="form-col full"><label class="form-label" for="e-url">LinkedIn / Profile URL</label><input class="form-input" type="url" id="e-url"></div>
           <div class="form-col"><label class="form-label" for="e-email">Email</label><input class="form-input" type="email" id="e-email"></div>
-          <div class="form-col"><label class="form-label" for="e-source">Lead Source</label><input class="form-input" type="text" id="e-source"></div>
+          <div class="form-col"><label class="form-label" for="e-direction">Lead direction</label><select class="form-select" id="e-direction"><option value="Inbound">Inbound · They contacted us</option><option value="Outbound">Outbound · We contacted them</option><option value="Unclassified">Unclassified</option></select></div><div class="form-col"><label class="form-label" for="e-source">Lead Source</label><input class="form-input" type="text" id="e-source"></div>
           <div class="form-section-label">Outreach</div>
           <div class="form-col"><label class="form-label" for="e-status">Status</label><select class="form-select" id="e-status"></select></div>
           <div class="form-col"><label class="form-label" for="e-hook">Hook <span class="opt" title="The opening message style used. Tracked in Hook Performance on the dashboard.">(?)</span></label><select class="form-select" id="e-hook"></select></div>
@@ -2042,7 +2053,7 @@ tbody tr:hover{background:#162033;}
 ═══════════════════════════════════════════════ -->
 <div id="onboardOverlay" class="onboard-overlay" style="display:none;">
   <div class="onboard-box">
-    <div class="onboard-logo"><img src="studio-mark.png" width="34" height="43" alt=""><div class="brand-name">Literary Lab Studio<small>Outreach</small></div></div><div class="onboard-title">Your outreach workspace</div><div class="onboard-sub">Add prospects, schedule follow-ups and track replies. Open Client Workspace for proposals, contracts and invoices.</div><div class="onboard-warn">Records stay in this browser. Export a backup in Settings before switching devices or clearing site data.</div><div class="onboard-actions">
+    <div class="onboard-logo"><img src="studio-logo.webp" width="34" height="43" alt=""><div class="brand-name">Literary Lab Studio<small>Outreach</small></div></div><div class="onboard-title">Your outreach workspace</div><div class="onboard-sub">Add prospects, schedule follow-ups and track replies. Open Client Workspace for proposals, contracts and invoices.</div><div class="onboard-warn">Records stay in this browser. Export a backup in Settings before switching devices or clearing site data.</div><div class="onboard-actions">
       <button class="btn btn-primary" id="onboardKeep">Explore sample records</button>
       <button class="btn" id="onboardClear">Start without samples</button>
     </div>
@@ -2125,13 +2136,13 @@ tbody tr:hover{background:#162033;}
   </div>
 </div>
 
-<script src="src/config.js"></script>
-<script src="src/data/sampleWorkspace.js"></script>
-<script src="src/data/backup.js"></script>
-<script src="src/ui/iconRenderer.js"></script>
-<script src="src/ui/modalState.js"></script>
-<script src="src/onboarding.js"></script>
-<script>
+<script type="text/ll-locked" data-src="src/config.js"></script>
+<script type="text/ll-locked" data-src="src/data/sampleWorkspace.js"></script>
+<script type="text/ll-locked" data-src="src/data/backup.js"></script>
+<script type="text/ll-locked" data-src="src/ui/iconRenderer.js"></script>
+<script type="text/ll-locked" data-src="src/ui/modalState.js"></script>
+<script type="text/ll-locked" data-src="src/onboarding.js"></script>
+<script type="text/ll-locked">
 // ═══════════════════════════════════════════════
 // CONSTANTS
 // ═══════════════════════════════════════════════
@@ -2244,6 +2255,7 @@ function migrateProspect(r, idx){
     followupCount: Number(r.followupCount) || 0,
     followupSent: r.followupSent === true || r.followupSent === 'true',
     linkSent: r.linkSent === true || r.linkSent === 'true',
+    direction: leadFlow(r.direction || r.leadDirection),
     leadSource: r.leadSource || '',
     service: r.service || '',
     dealValue: r.dealValue || '',
@@ -2265,7 +2277,7 @@ function mergeLiteraryLabPublisherProspects(existing){
 function loadData(){
   // Try current key first
   try{
-    const raw = localStorage.getItem(STORAGE_KEY_V2);
+    const raw = llStore.getItem(STORAGE_KEY_V2);
     if(raw){
       const parsed = JSON.parse(raw);
       if(Array.isArray(parsed)) return parsed.map((r,i)=>migrateProspect(r,i));
@@ -2273,42 +2285,42 @@ function loadData(){
   }catch(e){}
   // Migrate from legacy Literary Lab v2 key
   try{
-    const raw = localStorage.getItem(LEGACY_KEY_V2);
+    const raw = llStore.getItem(LEGACY_KEY_V2);
     if(raw){
       const parsed = JSON.parse(raw);
       if(Array.isArray(parsed) && parsed.length){
         const migrated = parsed.map((r,i)=>migrateProspect(r,i));
-        localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(migrated));
+        llStore.setItem(STORAGE_KEY_V2, JSON.stringify(migrated));
         return migrated;
       }
     }
   }catch(e){}
   // Migrate from legacy Literary Lab v1 key
   try{
-    const raw = localStorage.getItem(LEGACY_KEY_V1);
+    const raw = llStore.getItem(LEGACY_KEY_V1);
     if(raw){
       const parsed = JSON.parse(raw);
       if(Array.isArray(parsed) && parsed.length){
         const migrated = parsed.map((r,i)=>migrateProspect(r,i));
-        localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(migrated));
+        llStore.setItem(STORAGE_KEY_V2, JSON.stringify(migrated));
         return migrated;
       }
     }
   }catch(e){}
   // Seed
   const s = seedData.map((r,i)=>migrateProspect(r,i));
-  localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(s));
+  llStore.setItem(STORAGE_KEY_V2, JSON.stringify(s));
   return s;
 }
 
 function saveData(d){
-  localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(d));
+  llStore.setItem(STORAGE_KEY_V2, JSON.stringify(d));
 }
 
 function mergeMessageTemplateUpdate(existing){
   const messages = Array.isArray(existing) ? existing.slice() : [];
   let alreadyApplied = false;
-  try{alreadyApplied = localStorage.getItem(MESSAGE_TEMPLATE_UPDATE_KEY)==='1';}catch(e){}
+  try{alreadyApplied = llStore.getItem(MESSAGE_TEMPLATE_UPDATE_KEY)==='1';}catch(e){}
   if(alreadyApplied) return messages;
 
   ['warm','value','followup','publisher'].forEach(id=>{
@@ -2320,60 +2332,60 @@ function mergeMessageTemplateUpdate(existing){
   });
 
   try{
-    localStorage.setItem(MESSAGE_KEY_V2,JSON.stringify(messages));
-    localStorage.setItem(MESSAGE_TEMPLATE_UPDATE_KEY,'1');
+    llStore.setItem(MESSAGE_KEY_V2,JSON.stringify(messages));
+    llStore.setItem(MESSAGE_TEMPLATE_UPDATE_KEY,'1');
   }catch(e){}
   return messages;
 }
 
 function loadMessages(){
   try{
-    const raw = localStorage.getItem(MESSAGE_KEY_V2);
+    const raw = llStore.getItem(MESSAGE_KEY_V2);
     if(raw){const p=JSON.parse(raw);if(Array.isArray(p)&&p.length)return mergeMessageTemplateUpdate(p);}
   }catch(e){}
   // Migrate from legacy Literary Lab v2 key
   try{
-    const raw = localStorage.getItem(LEGACY_MSG_V2);
+    const raw = llStore.getItem(LEGACY_MSG_V2);
     if(raw){
       const p=JSON.parse(raw);
       if(Array.isArray(p)&&p.length){
-        localStorage.setItem(MESSAGE_KEY_V2,JSON.stringify(p));
+        llStore.setItem(MESSAGE_KEY_V2,JSON.stringify(p));
         return mergeMessageTemplateUpdate(p);
       }
     }
   }catch(e){}
   // Migrate from legacy Literary Lab v1 key
   try{
-    const raw = localStorage.getItem(LEGACY_MSG_V1);
+    const raw = llStore.getItem(LEGACY_MSG_V1);
     if(raw){
       const p=JSON.parse(raw);
       if(Array.isArray(p)&&p.length){
-        localStorage.setItem(MESSAGE_KEY_V2,JSON.stringify(p));
+        llStore.setItem(MESSAGE_KEY_V2,JSON.stringify(p));
         return mergeMessageTemplateUpdate(p);
       }
     }
   }catch(e){}
   const m = MESSAGE_TEMPLATES.map(x=>({...x}));
-  localStorage.setItem(MESSAGE_KEY_V2,JSON.stringify(m));
+  llStore.setItem(MESSAGE_KEY_V2,JSON.stringify(m));
   return mergeMessageTemplateUpdate(m);
 }
 
 function saveMessages(m){
-  localStorage.setItem(MESSAGE_KEY_V2,JSON.stringify(m));
+  llStore.setItem(MESSAGE_KEY_V2,JSON.stringify(m));
 }
 
 function loadActivities(){
   try{
-    const raw=localStorage.getItem(ACTIVITY_KEY);
+    const raw=llStore.getItem(ACTIVITY_KEY);
     if(raw){const p=JSON.parse(raw);if(p&&typeof p==='object'&&Object.keys(p).length)return p;}
   }catch(e){}
   // Migrate from legacy Literary Lab activity key
   try{
-    const raw=localStorage.getItem(LEGACY_ACTIVITY);
+    const raw=llStore.getItem(LEGACY_ACTIVITY);
     if(raw){
       const p=JSON.parse(raw);
       if(p&&typeof p==='object'){
-        localStorage.setItem(ACTIVITY_KEY,JSON.stringify(p));
+        llStore.setItem(ACTIVITY_KEY,JSON.stringify(p));
         return p;
       }
     }
@@ -2382,12 +2394,12 @@ function loadActivities(){
 }
 
 function saveActivities(a){
-  localStorage.setItem(ACTIVITY_KEY,JSON.stringify(a));
+  llStore.setItem(ACTIVITY_KEY,JSON.stringify(a));
 }
 
 function loadSavedViews(){
   try{
-    const raw=localStorage.getItem(SAVED_VIEWS_KEY);
+    const raw=llStore.getItem(SAVED_VIEWS_KEY);
     if(raw){
       const p=JSON.parse(raw);
       if(Array.isArray(p)) return p.filter(v=>v&&v.name);
@@ -2397,19 +2409,19 @@ function loadSavedViews(){
 }
 
 function saveSavedViews(v){
-  localStorage.setItem(SAVED_VIEWS_KEY,JSON.stringify(v));
+  llStore.setItem(SAVED_VIEWS_KEY,JSON.stringify(v));
 }
 
 function loadCustomFields(){
   try{
-    const raw=localStorage.getItem(CUSTOM_FIELDS_KEY);
+    const raw=llStore.getItem(CUSTOM_FIELDS_KEY);
     if(raw) return normalizeCustomFields(JSON.parse(raw));
   }catch(e){}
   return [];
 }
 
 function saveCustomFields(fields){
-  localStorage.setItem(CUSTOM_FIELDS_KEY,JSON.stringify(normalizeCustomFields(fields)));
+  llStore.setItem(CUSTOM_FIELDS_KEY,JSON.stringify(normalizeCustomFields(fields)));
 }
 
 function normalizeAuditLog(log){
@@ -2425,19 +2437,19 @@ function normalizeAuditLog(log){
 
 function loadAuditLog(){
   try{
-    const raw=localStorage.getItem(AUDIT_KEY);
+    const raw=llStore.getItem(AUDIT_KEY);
     if(raw) return normalizeAuditLog(JSON.parse(raw));
   }catch(e){}
   return [];
 }
 
 function saveAuditLog(log){
-  localStorage.setItem(AUDIT_KEY,JSON.stringify(normalizeAuditLog(log)));
+  llStore.setItem(AUDIT_KEY,JSON.stringify(normalizeAuditLog(log)));
 }
 
 function backupAgeLabel(){
   try{
-    const raw=localStorage.getItem(LAST_BACKUP_KEY);
+    const raw=llStore.getItem(LAST_BACKUP_KEY);
     const stamp=Number(raw||0);
     if(!stamp) return 'Never';
     const days=Math.floor((Date.now()-stamp)/86400000);
@@ -2459,7 +2471,7 @@ function audit(action,detail,type){
 }
 
 function markBackup(kind){
-  try{localStorage.setItem(LAST_BACKUP_KEY,String(Date.now()));}catch(e){}
+  try{llStore.setItem(LAST_BACKUP_KEY,String(Date.now()));}catch(e){}
   audit(kind,`${data.length} prospect${data.length!==1?'s':''} exported`,'Backup');
   renderDataHealth();
 }
@@ -2801,8 +2813,30 @@ function populateSelects(){
 // ═══════════════════════════════════════════════
 // FILTERED DATA
 // ═══════════════════════════════════════════════
+function leadFlow(value){
+  const v=String(value||'').trim().toLowerCase();
+  return v==='inbound'?'Inbound':v==='outbound'?'Outbound':'Unclassified';
+}
+let flowView='All';
+function flowRows(){return flowView==='All'?data:data.filter(r=>leadFlow(r.direction)===flowView)}
+function flowLabels(){
+  document.querySelectorAll('[data-flow]').forEach(btn=>{
+    const v=btn.dataset.flow;
+    btn.textContent=(v==='All'?'All leads':v)+' ('+(v==='All'?data.length:data.filter(r=>leadFlow(r.direction)===v).length)+')';
+    btn.setAttribute('aria-pressed',String(flowView===v));
+  });
+}
+document.querySelectorAll('[data-flow]').forEach(btn=>btn.onclick=()=>{
+  flowView=btn.dataset.flow;selectedIds.clear();updateBulkBar();renderTable();renderKanban();
+});
+document.querySelectorAll('[data-assign]').forEach(btn=>btn.onclick=()=>{
+  const rows=getFiltered().filter(r=>selectedIds.has(r.id));
+  if(!rows.length||!confirm('Mark '+rows.length+' selected leads as '+btn.dataset.assign+'?'))return;
+  rows.forEach(r=>r.direction=btn.dataset.assign);
+  saveData(data);selectedIds.clear();updateBulkBar();render();
+});
 function getFiltered(){
-  let d=data;
+  let d=flowRows();
   if(currentFilter==='followup') d=d.filter(needsFollowup);
   else if(currentFilter!=='All') d=d.filter(r=>r.status===currentFilter);
   if(currentSearch){
@@ -3385,7 +3419,7 @@ function renderDashboardActivityChart(){
   const step=plotW/visibleCount;
 
   ctx.clearRect(0,0,width,height);
-  ctx.fillStyle='#111827';ctx.fillRect(0,0,width,height);
+  ctx.fillStyle='#fffefa';ctx.fillRect(0,0,width,height);
   ctx.strokeStyle='#263449';ctx.lineWidth=1;
   for(let i=0;i<=4;i++){
     const y=pad.top+(plotH/4)*i;
@@ -3649,20 +3683,21 @@ function renderTable(){
   if(!body) return;
   const rows=getFiltered();
 
+  flowLabels();const scope=flowRows();
   // Always update chip counts regardless of empty state
   document.querySelectorAll('#filterChips .chip').forEach(chip=>{
     const filter=chip.dataset.filter;
     let count=0;
-    if(filter==='All') count=data.length;
-    else if(filter==='followup') count=data.filter(needsFollowup).length;
-    else count=data.filter(r=>r.status===filter).length;
+    if(filter==='All') count=scope.length;
+    else if(filter==='followup') count=scope.filter(needsFollowup).length;
+    else count=scope.filter(r=>r.status===filter).length;
     const label=chip.dataset.label||(chip.dataset.label=chip.textContent.replace(/\s*\(.*\)/,'').trim());
     chip.textContent=`${label} (${count})`;
     chip.dataset.label=label;
   });
 
   if(!rows.length){
-    const msg=currentSearch||currentFilter!=='All'
+    const msg=flowView!=='All'?'No matching '+flowView.toLowerCase()+' leads.':currentSearch||currentFilter!=='All'
       ?'No prospects match your search.'
       :'No prospects yet. Add your first prospect to start tracking outreach.';
     body.innerHTML=`<tr class="empty-row"><td colspan="10">${escapeHtml(msg)}</td></tr>`;
@@ -3679,7 +3714,7 @@ function renderTable(){
     return `
       <tr data-id="${row.id}" class="prospect-row">
         <td class="check-col" onclick="event.stopPropagation()"><input type="checkbox" class="row-check" data-id="${row.id}" ${selectedIds.has(row.id)?'checked':''} ></td>
-        <td class="name-cell">${escapeHtml(row.name)}${duplicateMatches(row).length?'<span class="dupe-tag">DUPLICATE</span>':''}${tagHtml(row.tags)}
+        <td class="name-cell">${escapeHtml(row.name)} <small class="llFlow">${leadFlow(row.direction)}</small>${duplicateMatches(row).length?'<span class="dupe-tag">DUPLICATE</span>':''}${tagHtml(row.tags)}
           ${row.linkedinUrl?`<div style="font-size:11px;margin-top:1px;"><a href="${escapeHtml(row.linkedinUrl)}" target="_blank" rel="noopener" style="color:var(--teal-deep);text-decoration:none;" onclick="event.stopPropagation()">↗ LinkedIn</a></div>`:''}
         </td>
         <td class="company-cell">${row.company?escapeHtml(row.company):'<span style="color:#c5bdb5">—</span>'}${row.jobTitle?`<div style="font-size:11px;color:#a49a8d;">${escapeHtml(row.jobTitle)}</div>`:''}</td>
@@ -3726,13 +3761,13 @@ function renderKanban(){
   const board=document.getElementById('kanbanBoard');
   if(!board) return;
   board.innerHTML=STATUSES.map(status=>{
-    const rows=data.filter(r=>r.status===status).sort((a,b)=>leadScore(b)-leadScore(a));
+    const rows=flowRows().filter(r=>r.status===status).sort((a,b)=>leadScore(b)-leadScore(a));
     return `<div class="kanban-col" data-status="${escapeHtml(status)}">
       <div class="kanban-head"><span>${escapeHtml(status)}</span><span class="kanban-count">${rows.length}</span></div>
       ${rows.map(row=>{
         const score=leadScore(row);
         return `<div class="kanban-card" draggable="true" data-id="${row.id}">
-          <div class="kanban-name">${escapeHtml(row.name)}</div>
+          <div class="kanban-name">${escapeHtml(row.name)}</div><small class="llFlow">${leadFlow(row.direction)}</small>
           <div class="kanban-meta">${escapeHtml(row.company||row.service||'No company')} · <span class="score-badge ${scoreClass(score)}">${score}</span></div>
           ${tagHtml(row.tags)}
         </div>`;
@@ -3867,7 +3902,8 @@ function openAddModal(){
   document.getElementById('f-tags').value='';
   document.getElementById('f-dateContacted').value='';
   document.getElementById('f-nextFollowup').value='';
-  document.getElementById('f-source').value='LinkedIn';
+  document.getElementById('f-direction').value=flowView==='All'?'Outbound':flowView;
+  document.getElementById('f-source').value='';
   document.getElementById('f-service').value='';
   document.getElementById('f-dealvalue').value='';
   document.getElementById('f-outcome').value='';
@@ -3908,6 +3944,7 @@ document.getElementById('addModalSave').addEventListener('click',()=>{
     status:chosenStatus,
     nextFollowup:document.getElementById('f-nextFollowup').value,
     followupCount:0,followupSent:false,linkSent:false,
+    direction:document.getElementById('f-direction').value,
     leadSource:document.getElementById('f-source').value.trim(),
     service:document.getElementById('f-service').value.trim(),
     dealValue:document.getElementById('f-dealvalue').value.trim(),
@@ -3986,7 +4023,7 @@ function renderDetailInfo(row){
     ${field('Date Added',formatDate(row.dateAdded))}
     ${field('Next Follow-up',fuBadge,false)}
     ${field('Follow-up #',row.followupCount||0)}
-    ${field('Lead Source',escapeHtml(row.leadSource))}
+    ${field('Direction',leadFlow(row.direction))} ${field('Lead Source',escapeHtml(row.leadSource))}
     ${field('Service',escapeHtml(row.service))}
     ${field('Deal Value',escapeHtml(row.dealValue))}
     ${field('Tags',tagHtml(row.tags)||'')}
@@ -4000,7 +4037,7 @@ function renderDetailInfo(row){
 function trackEditDirty(){
   editDirty=false;
   const fields=['e-name','e-jobtitle','e-company','e-industry','e-location','e-url',
-    'e-email','e-source','e-status','e-hook','e-dateContacted','e-nextFollowup',
+    'e-email','e-direction','e-source','e-status','e-hook','e-dateContacted','e-nextFollowup',
     'e-followupCount','e-service','e-dealvalue','e-tags','e-outcome','e-notes'];
   fields.forEach(id=>{
     const el=document.getElementById(id);
@@ -4022,6 +4059,7 @@ function renderDetailEdit(row){
   document.getElementById('e-tags').value=normalizeTags(row.tags).join(', ');
   document.getElementById('e-url').value=row.linkedinUrl||'';
   document.getElementById('e-email').value=row.email||'';
+  document.getElementById('e-direction').value=leadFlow(row.direction);
   document.getElementById('e-source').value=row.leadSource||'';
   document.getElementById('e-status').value=row.status||'Contacted';
   document.getElementById('e-hook').value=row.hook||'Warm check-in';
@@ -4144,6 +4182,7 @@ document.getElementById('detailSave').addEventListener('click',()=>{
   row.location=document.getElementById('e-location').value.trim();
   row.linkedinUrl=document.getElementById('e-url').value.trim();
   row.email=document.getElementById('e-email').value.trim();
+  row.direction=document.getElementById('e-direction').value;
   row.leadSource=document.getElementById('e-source').value.trim();
   row.status=newStatus;
   row.hook=document.getElementById('e-hook').value;
@@ -4248,7 +4287,7 @@ document.querySelectorAll('[data-page]').forEach(el=>{
   el.addEventListener('click',e=>{
     e.preventDefault();
     showPage(el.dataset.page);
-    if(el.dataset.page==='ledger'&&!el.dataset.filterJump)setActiveFilter('all');
+    if(el.dataset.page==='ledger'&&!el.dataset.filterJump){setActiveFilter('All');renderTable();}
     if(el.dataset.filterJump){
       setActiveFilter(el.dataset.filterJump);
       showPage('ledger');
@@ -4492,12 +4531,12 @@ document.getElementById('clearAllBtn').addEventListener('click',()=>{
 // It proposes changes first; dashboard edits happen only after approval.
 // ═══════════════════════════════════════════════
 function getBotApiKey(){
-  try{return localStorage.getItem(BOT_API_KEY)||'';}catch(e){return '';}
+  try{return llStore.getItem(BOT_API_KEY)||'';}catch(e){return '';}
 }
 
 function loadBotChatHistory(){
   try{
-    const raw=localStorage.getItem(BOT_CHAT_KEY);
+    const raw=llStore.getItem(BOT_CHAT_KEY);
     if(raw){
       const parsed=JSON.parse(raw);
       if(Array.isArray(parsed)) return parsed.filter(m=>m&&m.role&&m.text).slice(-20);
@@ -4507,7 +4546,7 @@ function loadBotChatHistory(){
 }
 
 function saveBotChatHistory(){
-  try{localStorage.setItem(BOT_CHAT_KEY,JSON.stringify(botChatHistory.slice(-30)));}catch(e){}
+  try{llStore.setItem(BOT_CHAT_KEY,JSON.stringify(botChatHistory.slice(-30)));}catch(e){}
 }
 
 function setBotStatus(message,tone){
@@ -4994,13 +5033,13 @@ function initBotAssistant(){
       return;
     }
     try{
-      localStorage.setItem(BOT_API_KEY,raw);
+      llStore.setItem(BOT_API_KEY,raw);
       refreshBotKeyState(false);
       setBotStatus('API key saved privately in this browser.','success');
     }catch(e){setBotStatus('Could not save the API key in this browser.','error');}
   });
   document.getElementById('botClearKey')?.addEventListener('click',()=>{
-    try{localStorage.removeItem(BOT_API_KEY);}catch(e){}
+    try{llStore.removeItem(BOT_API_KEY);}catch(e){}
     refreshBotKeyState(true);
     setBotStatus('API key cleared from this browser.','success');
   });
@@ -5261,7 +5300,7 @@ function builtinCsvMap(){
     location:['location','city','country','region'],
     status:['status'],
     hook:['hook','outreachhook','messagetype'],
-    leadSource:['leadsource','source'],
+    direction:['direction','leaddirection','inboundoutbound'],leadSource:['leadsource','source'],
     service:['service','servicetype'],
     dealValue:['dealvalue','value','budget','projectvalue'],
     tags:['tags','tag','labels','label'],
@@ -5277,7 +5316,7 @@ function csvFieldOptions(){
     ['','Do not import'],
     ['name','Name'],['company','Company'],['linkedinUrl','LinkedIn / URL'],['email','Email'],
     ['jobTitle','Job Title'],['industry','Industry'],['location','Location'],['status','Status'],
-    ['hook','Hook'],['leadSource','Lead Source'],['service','Service'],['dealValue','Deal Value'],
+    ['hook','Hook'],['direction','Lead Direction'],['leadSource','Lead Source'],['service','Service'],['dealValue','Deal Value'],
     ['tags','Tags'],['outcomeReason','Outcome Reason'],['dateContacted','Date Contacted'],
     ['nextFollowup','Next Follow-up'],['notes','Notes'],
     ...customFieldDefs.map(f=>['custom:'+f.key,`Custom: ${f.label}`])
@@ -5343,7 +5382,7 @@ function buildCsvImportRowsFromParsed(lines,mapping){
       status:chosenStatus,
       nextFollowup:raw.nextFollowup||'',
       followupCount:0,followupSent:false,linkSent:false,
-      leadSource:raw.leadSource,
+      direction:leadFlow(raw.direction),leadSource:raw.leadSource,
       service:raw.service,
       dealValue:raw.dealValue,
       tags:normalizeTags(raw.tags),
@@ -5744,7 +5783,7 @@ function doGet(e) {
 <div id="printArea"></div>
 
 <!-- ═══ v2.7 FEATURE PACK — JAVASCRIPT ═══ -->
-<script>
+<script type="text/ll-locked">
 // ═══════════════════════════════════════════════
 // OUTREACH COMMAND v2.7 — ALL 15 FEATURES + GMAIL
 // ═══════════════════════════════════════════════
@@ -5759,32 +5798,17 @@ const GMAIL_TOKEN_KEY = 'oc_gmail_secret_token_v1';
 const AB_KEY         = 'oc_ab_data_v1';
 
 function lsGet(key,def){
-  try{const v=localStorage.getItem(key);return v!==null?JSON.parse(v):def;}
+  try{const v=llStore.getItem(key);return v!==null?JSON.parse(v):def;}
   catch(e){return def;}
 }
-function lsSet(key,val){try{localStorage.setItem(key,JSON.stringify(val));}catch(e){}}
+function lsSet(key,val){try{llStore.setItem(key,JSON.stringify(val));}catch(e){}}
 
 // ══════════════════════════════
 // 14. LIGHT/DARK THEME TOGGLE
 // ══════════════════════════════
 (function(){
-  const t = lsGet(THEME_KEY,'dark');
+  const t = 'light';
   document.documentElement.setAttribute('data-theme',t);
-
-  const foot = document.querySelector('.sidebar-foot');
-  if(!foot) return;
-  const btn = document.createElement('button');
-  btn.className = 'sidebar-action v27-theme-btn';
-  btn.style.cssText='width:100%;text-align:left;background:none;border:none;cursor:pointer;font:inherit;';
-  btn.textContent = t==='dark'?'☀  Light Mode':'🌙  Dark Mode';
-  btn.addEventListener('click',()=>{
-    const cur = document.documentElement.getAttribute('data-theme');
-    const next = cur==='dark'?'light':'dark';
-    document.documentElement.setAttribute('data-theme',next);
-    lsSet(THEME_KEY,next);
-    btn.textContent = next==='dark'?'☀  Light Mode':'🌙  Dark Mode';
-  });
-  foot.insertBefore(btn,foot.firstChild);
 })();
 
 // ══════════════════════════════
@@ -6582,7 +6606,7 @@ setTimeout(()=>{
 },150);
 
 </script>
-<script>
+<script type="text/ll-locked">
 // ═══════════════════════════════════════════════
 // GMAIL + GEMINI ASSISTANT UPGRADE
 // Duplicate-only feature pack. Keeps the original storage keys and CRM data.
@@ -6752,20 +6776,20 @@ function doPost(e) {
 
   function readAssistState(){
     try{
-      const raw = localStorage.getItem(GMAIL_ASSIST_KEY);
+      const raw = llStore.getItem(GMAIL_ASSIST_KEY);
       return raw ? JSON.parse(raw) : {};
     }catch(e){ return {}; }
   }
 
   function writeAssistState(patch){
     const next = Object.assign({}, readAssistState(), patch || {});
-    try{ localStorage.setItem(GMAIL_ASSIST_KEY, JSON.stringify(next)); }catch(e){}
+    try{ llStore.setItem(GMAIL_ASSIST_KEY, JSON.stringify(next)); }catch(e){}
     return next;
   }
 
   function getOutreachSignature(){
     try{
-      const saved = localStorage.getItem(GMAIL_SIGNATURE_KEY);
+      const saved = llStore.getItem(GMAIL_SIGNATURE_KEY);
       return saved !== null ? saved : DEFAULT_OUTREACH_SIGNATURE;
     }catch(e){
       return DEFAULT_OUTREACH_SIGNATURE;
@@ -6773,7 +6797,7 @@ function doPost(e) {
   }
 
   function saveOutreachSignature(value){
-    try{ localStorage.setItem(GMAIL_SIGNATURE_KEY, String(value || '').trim()); }catch(e){}
+    try{ llStore.setItem(GMAIL_SIGNATURE_KEY, String(value || '').trim()); }catch(e){}
   }
 
   function appendAssistSentMessage(row,payload){
@@ -6976,8 +7000,7 @@ function doPost(e) {
     if(hay.includes('instagram')) return 'Instagram';
     if(hay.includes('email') || row?.email) return 'Email';
     if(hay.includes('referral')) return 'Referral';
-    if(!raw.trim()) return 'Other';
-    return row.leadSource || 'Other';
+    return 'Other';
   }
 
   function installChannelBoard(){
@@ -6995,7 +7018,7 @@ function doPost(e) {
     if(!board) return;
     const channels = ['All','LinkedIn','Email','Facebook','Instagram','Referral','Other'];
     board.innerHTML = channels.map(ch=>{
-      const rows = ch === 'All' ? data : data.filter(row=>sourceChannel(row) === ch);
+      const rows = ch === 'All' ? flowRows() : flowRows().filter(row=>sourceChannel(row) === ch);
       const active = gmailAiChannelFilter === ch;
       const open = rows.filter(row=>!['Converted','Not Interested'].includes(row.status)).length;
       return `<button class="channel-card ${active?'active':''}" type="button" data-channel="${escapeAttr(ch)}">
@@ -7548,7 +7571,7 @@ Return JSON only:
   .client-workspace-flow{display:flex;flex-wrap:wrap;gap:8px;}
   .client-workspace-flow .btn{flex:1 1 145px;text-align:left;}
 </style>
-<script>
+<script type="text/ll-locked">
 /* Client Workspace: hand off a selected CRM prospect to the document tools. */
 (()=>{
   const tools=[
@@ -7562,11 +7585,11 @@ Return JSON only:
       clientName:row.name||'',company:row.company||'',email:row.email||'',
       projectTitle:row.service||'Professional services',value:row.dealValue||''
     });
-    return tool.path+(tool.key==='invoice'?'#':'?')+params.toString();
+    return tool.path+'#'+params.toString();
   }
   function openWorkspace(tool,row){
     const win=window.open(workspaceUrl(tool,row),'_blank');
-    if(!win) window.location.href=workspaceUrl(tool,row);
+    if(win)window.llAllow(win,tool.path);else window.location.href=workspaceUrl(tool,row);
   }
   function openWorkspaceHub(){
     closeBotPanel();
@@ -7596,6 +7619,7 @@ Return JSON only:
   }
 })();
 </script>
-<script src="v27-cleanup.js?v=20261007"></script>
+<script type="text/ll-locked" data-src="v27-cleanup.js?v=secure1"></script>
+<script src="src/lock.js?v=2"></script>
 </body>
 </html>

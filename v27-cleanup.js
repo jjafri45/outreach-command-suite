@@ -15,7 +15,7 @@
     console.warn('Support email is not valid.');
   }
 
-  const firstRun = !onboarding.readOnboarded(localStorage, config.ONBOARDED_KEY);
+  const firstRun = !onboarding.readOnboarded(window.llStore, config.ONBOARDED_KEY);
   const oldSamples = [
     'Alex Rivera',
     'Jordan Blake',
@@ -35,7 +35,7 @@
   }
   onboarding.startOnboarding({
     doc: document,
-    storage: localStorage,
+    storage: window.llStore,
     key: config.ONBOARDED_KEY,
     onClear() {
       data = data.filter((row) => {
@@ -167,7 +167,7 @@
     document.getElementById('backupReminder')?.remove();
     let saved = 0;
     try {
-      saved = Number(localStorage.getItem(config.LAST_BACKUP_KEY) || 0);
+      saved = Number(window.llStore.getItem(config.LAST_BACKUP_KEY) || 0);
     } catch (error) {
       console.warn('Could not read backup date', error);
     }
