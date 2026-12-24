@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../theme.css?v=20261001" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  
+  <script type="text/ll-locked" data-src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
       --sidebar: #0f172a;
@@ -448,9 +448,20 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="../theme.css?v=20261001" />
+  
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="../theme.css?v=studio6">
+<style>html:not(.ll-open) body>:not(#llGate){display:none!important}html:not(.ll-open) body{background:#fcfaf5!important}</style>
 </head>
-<body>
+<body class="llDoc">
+<div id="llGate"><form autocomplete="off">
+<img src="../studio-logo.webp" alt="Literary Lab Studio" width="88">
+<h1>Literary Lab Studio</h1><p></p>
+<label>PIN<input type="password" id="llPin" inputmode="numeric" minlength="8" maxlength="16" pattern="[0-9]{8,16}" required autocomplete="off"></label>
+<label>Confirm PIN<input type="password" id="llRepeat" inputmode="numeric" minlength="8" maxlength="16" pattern="[0-9]{8,16}" autocomplete="off"></label>
+<div role="status" aria-live="polite"></div><button type="submit">Open</button>
+</form></div>
   <div class="app">
     <aside class="sidebar">
       <div class="brand">
@@ -683,7 +694,7 @@
     </main>
   </div>
 
-  <script>
+  <script type="text/ll-locked">
     const form = document.getElementById("contractForm");
     const preview = document.getElementById("contractPreview");
     const paymentTermsSelect = document.getElementById("paymentTerms");
@@ -1194,8 +1205,9 @@
     updateClauseCards();
     renderPreview();
   </script>
+<script src="../src/lock.js?v=2"></script>
 </body>
-<script>
-(()=>{const p=new URLSearchParams(location.search),crm='../index.html';if(p.get('source')!=='outreach-command')return;const set=(id,value)=>{const el=document.getElementById(id);if(el&&value){el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}};set('clientName',p.get('clientName'));set('clientBusinessName',p.get('company'));set('clientEmail',p.get('email'));set('projectTitle',p.get('projectTitle'));set('totalFee',p.get('value'));set('signatureClientName',p.get('clientName'));const link=document.createElement('a');link.href=crm;link.textContent='← Back to Outreach Command';link.style.cssText='position:fixed;right:20px;bottom:20px;z-index:9999;padding:10px 14px;border-radius:999px;background:#172033;color:#fff;font:600 13px system-ui;text-decoration:none;box-shadow:0 8px 24px rgba(15,23,42,.2)';document.body.appendChild(link);})();
+<script type="text/ll-locked">
+(()=>{const p=new URLSearchParams(location.hash.slice(1)||location.search),crm='../index.html';if(p.get('source')!=='outreach-command')return;history.replaceState(null,'',location.pathname);const set=(id,value)=>{const el=document.getElementById(id);if(el&&value){el.value=value;el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));}};set('clientName',p.get('clientName'));set('clientBusinessName',p.get('company'));set('clientEmail',p.get('email'));set('projectTitle',p.get('projectTitle'));set('totalFee',p.get('value'));set('signatureClientName',p.get('clientName'));const link=document.createElement('a');link.href=crm;link.textContent='← Back to Outreach Command';link.style.cssText='position:fixed;right:20px;bottom:20px;z-index:9999;padding:10px 14px;border-radius:999px;background:#172033;color:#fff;font:600 13px system-ui;text-decoration:none;box-shadow:0 8px 24px rgba(15,23,42,.2)';document.body.appendChild(link);})();
 </script>
 </html>
