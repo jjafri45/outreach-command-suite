@@ -1391,7 +1391,7 @@ tbody tr:hover{background:#162033;}
 
 <meta name="referrer" content="no-referrer">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap">
-<link rel="stylesheet" href="theme.css?v=studio6">
+<link rel="stylesheet" href="theme.css?v=sales7">
 <style>html:not(.ll-open) body>:not(#llGate){display:none!important}html:not(.ll-open) body{background:#fcfaf5!important}</style>
 </head>
 <body class="llCRM">
@@ -1433,9 +1433,9 @@ tbody tr:hover{background:#162033;}
 <main class="main">
 
 <!-- ═══ PAGE: DASHBOARD ═══ -->
-<div class="page active" id="page-dashboard">
+<div class="page active" id="page-dashboard"><div id="salesHome"></div><div id="sdOld" hidden>
   <div class="command-topbar">
-    <div class="command-title">Overview</div>
+    <div class="command-title">Sales reports</div>
     <div class="command-search">
       <svg class="s-left" width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
       <input type="text" id="dashboardSearchInput" placeholder="Search the pipeline">
@@ -1577,6 +1577,7 @@ tbody tr:hover{background:#162033;}
 </div>
 
 <!-- ═══ PAGE: PIPELINE ═══ -->
+</div>
 <div class="page" id="page-pipeline">
   <div class="page-header">
     <div class="page-title-block">
@@ -1718,7 +1719,7 @@ tbody tr:hover{background:#162033;}
         <h2>Messages</h2>
         <p>Edit copy inline, copy fast, and test hooks. Track what works in the ledger.</p>
       </div>
-      <a class="channels-cta" href="#" data-page="ledger">Ledger <span>→</span></a>
+      <a class="channels-cta" href="#" data-page="ledger">Prospects <span>→</span></a>
     </div>
     <div class="sequence-panel">
       <div class="sequence-head">
@@ -2053,7 +2054,7 @@ tbody tr:hover{background:#162033;}
 ═══════════════════════════════════════════════ -->
 <div id="onboardOverlay" class="onboard-overlay" style="display:none;">
   <div class="onboard-box">
-    <div class="onboard-logo"><img src="studio-logo.webp" width="34" height="43" alt=""><div class="brand-name">Literary Lab Studio<small>Outreach</small></div></div><div class="onboard-title">Your outreach workspace</div><div class="onboard-sub">Add prospects, schedule follow-ups and track replies. Open Client Workspace for proposals, contracts and invoices.</div><div class="onboard-warn">Records stay in this browser. Export a backup in Settings before switching devices or clearing site data.</div><div class="onboard-actions">
+    <div class="onboard-logo"><img src="studio-logo.webp" width="34" height="43" alt=""><div class="brand-name">Literary Lab Studio<small>Outreach</small></div></div><div class="onboard-title">Your sales workspace</div><div class="onboard-sub">Start with Follow-ups due to see who needs a reply. Use Add prospect for new leads and Client workspace for proposals, contracts and invoices.</div><div class="onboard-warn">Records stay in this browser. Export a backup in Settings before switching devices or clearing site data.</div><div class="onboard-actions">
       <button class="btn btn-primary" id="onboardKeep">Explore sample records</button>
       <button class="btn" id="onboardClear">Start without samples</button>
     </div>
@@ -6640,6 +6641,7 @@ setTimeout(()=>{
   let gmailAiDrafts = {};
   let gmailAiSyncTimer = null;
   let gmailAiChannelFilter = 'All';
+  window.resetSalesSource=()=>{gmailAiChannelFilter='All'};
   const gmailAiGenerating = new Set();
 
   const ENHANCED_GMAIL_SCRIPT = `function jsonOut(payload) {
@@ -7022,7 +7024,7 @@ function doPost(e) {
       const active = gmailAiChannelFilter === ch;
       const open = rows.filter(row=>!['Converted','Not Interested'].includes(row.status)).length;
       return `<button class="channel-card ${active?'active':''}" type="button" data-channel="${escapeAttr(ch)}">
-        <div class="channel-name">${escapeHtml(ch)} Prospects</div>
+        <div class="channel-name">${escapeHtml(ch==='All'?'All sources':ch)}</div>
         <div class="channel-count">${rows.length}</div>
         <div class="channel-meta">${open} open</div>
       </button>`;
@@ -7620,6 +7622,187 @@ Return JSON only:
 })();
 </script>
 <script type="text/ll-locked" data-src="v27-cleanup.js?v=secure1"></script>
+<script type="text/ll-locked">
+(() => {
+  const $ = id => document.getElementById(id);
+  const root = $('salesHome'), dashboard = $('page-dashboard');
+  const paths = {
+    add:'M5 12h14M12 5v14', arrow:'M5 12h14m-6-6 6 6-6 6',
+    next:'m9 6 6 6-6 6', up:'M6 18 18 6M6 6h12v12',
+    dashboard:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+    people:'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM16 4a4 4 0 0 1 0 7m1 3q5 1 5 7',
+    pipeline:'M3 5h4v14H3zM10 5h4v9h-4zM17 5h4v12h-4z',
+    clock:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2',
+    money:'M12 2v20M17 7c0-4-10-4-10 1 0 5 10 3 10 8 0 5-10 5-10 1',
+    reports:'M4 3v17h17M9 15v-4m5 4V5m5 10V8',
+    today:'M4 4h16v17H4zM8 2v4m8-4v4M4 9h16m-11 5 2 2 4-4',
+    audit:'M4 5v5h5M4 10a8.5 8.5 0 1 1 .5 6M12 8v5l3 1',
+    folder:'M3 6h7l2 2h9v12H3zM3 6V4h7l2 2',
+    lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3m-4 4v3',
+    upload:'M12 16V3m-5 5 5-5 5 5M4 15v5h16v-5',
+    menu:'M4 6h16M4 12h16M4 18h16', chat:'M3 4h18v13H9l-6 4zM8 9h8m-8 4h4',
+    mail:'M3 5h18v14H3zM3 6l9 7 9-7',save:'M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5'
+  };
+  const icon = key => '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[key]+'"/></svg>';
+  const nav = document.querySelector('.sidebar .nav');
+  const item = name => nav.querySelector('[data-page="'+name+'"]');
+  const dueNav=nav.querySelector('[data-filter-jump]');
+  dueNav.append($('navBadgeFollowup'));
+  const reports=document.createElement('button');
+  reports.className='sd-reports';reports.innerHTML=icon('reports')+'Sales reports';
+  item('pipeline').after(reports);
+  item('dashboard').after(item('today'));
+  for(const [link,shape,label] of [[item('today'),'today','Today’s tasks'],[item('audit'),'audit','Activity log'],[item('ledger'),'people','Prospects'],[item('pipeline'),'pipeline','Pipeline'],[dueNav,'clock','Follow-ups'],[item('messages'),'chat','Messages'],[item('gmail'),'mail','Gmail sync']]){
+    link.querySelector('.nav-icon').innerHTML=icon(shape);
+    link.querySelector('.nav-label').textContent=label;
+  }
+  const brand=document.querySelector('.sidebar .brand');
+  brand.querySelector('small').textContent='Sales CRM';
+  const mobile=document.createElement('button');
+  mobile.className='sd-menu';mobile.innerHTML=icon('menu');mobile.setAttribute('aria-label','Toggle navigation');mobile.setAttribute('aria-expanded','false');brand.append(mobile);
+  const toggle = v=>{brand.parentElement.classList.toggle('sd-expanded',v);mobile.setAttribute('aria-expanded',String(v))};
+  mobile.onclick=()=>toggle(!brand.parentElement.classList.contains('sd-expanded'));
+  for(const [id,key,label] of [['quickAddProspect','add','Add prospect'],['quickNewMessage','mail','New message'],['quickFollowup','clock','Create follow-up'],['navWorkspace','folder','Client workspace']]){
+    $(id).innerHTML=icon(key)+label;
+  }
+  document.querySelector('label[for="importCsvFile"]').innerHTML=icon('upload')+'Import prospects';
+  $('botFab').innerHTML=icon('chat')+'Assistant'; $('botFab').title='Open assistant';
+  nav.insertBefore($('botFab'),item('settings'));
+  $('botFab').addEventListener('click',()=>toggle(false));
+  const oldReports=$('sdOld');
+  document.querySelector('.quick-actions').addEventListener('click',()=>toggle(false));
+  $('navWorkspace').addEventListener('click',()=>toggle(false));
+  const closeMenu=()=>toggle(false);
+  const onNav=()=>{oldReports.hidden=true;root.hidden=false;reports.classList.remove('active');closeMenu()};
+  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',onNav,true));
+  reports.onclick=()=>{
+    closeMenu();oldReports.hidden=false;root.hidden=true;showPage('dashboard');
+    nav.querySelectorAll('a').forEach(a=>a.classList.remove('active'));reports.classList.add('active');
+  };
+  item('ledger').addEventListener('click',()=>{flowView='All';currentSearch='';$('searchInput').value='';window.resetSalesSource();selectedIds.clear();updateBulkBar()},true);
+  item('pipeline').addEventListener('click',()=>{flowView='All';flowLabels()},true);
+  const go=(filter='All',direction='All',pipeline=false)=>{
+    flowView=direction; currentSearch='';$('searchInput').value='';activeSavedView='';
+    window.resetSalesSource();selectedIds.clear();updateBulkBar();setActiveFilter(filter);renderSavedViews();
+    renderTable();showPage(pipeline?'pipeline':'ledger');
+    if(filter==='followup'){item('ledger').classList.remove('active');dueNav.classList.add('active')}
+    window.scrollTo(0,0);
+  };
+  dueNav.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();go('followup')},true);
+  const colors=['#5847de','#02867f','#286bc7','#e68b21','#dc4b72'];
+  const stages=['New','Contacted','Replied','Interested','Proposal Sent'];
+  const money=v=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:0,maximumFractionDigits:2}).format(v);
+  const sum=rows=>rows.reduce((v,r)=>v+moneyValue(r),0);
+  const initials=name=>String(name||'?').trim().split(/\s+/).slice(0,2).map(w=>w.charAt(0)).join('').toUpperCase();
+  let direction='All',period=7,queue='Due now',selected=[];
+  const labelDate=()=>new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  const header=(name,action,label)=>'<div class="sd-head"><h2>'+name+'</h2><button data-act="'+action+'">'+label+icon('arrow')+'</button></div>';
+  function card(key,title,number,sub,action){
+    return '<button class="sd-metric sd-'+key+'" data-act="'+action+'"><span><i>'+icon(key)+'</i>'+title+icon('up')+'</span><strong>'+number+'</strong><small>'+sub+'</small></button>';
+  }
+  function graph(rows){
+    const labels=[],sent=[],replies=[];
+    const count = new Map();
+    const add=(date,k)=>{const stat=count.get(date)||[0,0];stat[k]++;count.set(date,stat)};
+    rows.forEach(r=>{
+      const log=activities[r.id]||[];
+      log.forEach(a=>{if(a.type==='Message Sent'||a.type==='Follow-up Sent')add(a.date,0);if(a.type==='Reply Received')add(a.date,1)});
+      if(r.dateContacted&&CONTACTED_STATUSES.includes(r.status)&&!log.some(a=>a.type==='Message Sent'))add(r.dateContacted,0);
+    });
+    for(let n=period-1;n>=0;n--){
+      const date=new Date();date.setDate(date.getDate()-n);
+      const key=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+      const pair=count.get(key)||[0,0];sent.push(pair[0]);replies.push(pair[1]);
+      labels.push(date.toLocaleDateString('en-US',period===7?{weekday:'short'}:{month:'short',day:'numeric'}));
+    }
+    const max=Math.max(4,Math.ceil(Math.max(...sent,...replies)/4)*4),x=i=>34+478*i/(period-1),y=v=>155-140*v/max;
+    const total=a=>a.reduce((s,v)=>s+v,0);
+    let svg='<defs><linearGradient id="sdWash" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#6755ef" stop-opacity=".23"/><stop offset="1" stop-color="#6755ef" stop-opacity=".015"/></linearGradient></defs>';
+    for(let i=0;i<=4;i++)svg+='<path d="M34 '+y(i*max/4)+'H512" stroke="#dde2ef" stroke-dasharray="4 4"/><text x="20" text-anchor="end" y="'+(y(i*max/4)+4)+'">'+i*max/4+'</text>';
+    [sent,replies].forEach((a,k)=>{
+      let line='M34 '+y(a[0]);
+      for(let i=1;i<a.length;i++){
+        const mid=(x(i-1)+x(i))/2;
+        line+=' C'+mid+' '+y(a[i-1])+' '+mid+' '+y(a[i])+' '+x(i)+' '+y(a[i]);
+      }
+      if(!k)svg+='<path d="'+line+'V155H34Z" fill="url(#sdWash)"/>';
+      svg+='<path d="'+line+'" stroke="'+colors[k]+'" stroke-width="3" fill="none"/>';
+      if(period===7)svg+=a.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v)+'" r="4" fill="white" stroke="'+colors[k]+'" stroke-width="2.5"/>').join('');
+    });
+    labels.forEach((label,i)=>{
+      if(period===7||i%Math.ceil(period/6)===0&&period-i>3||i===period-1)svg+='<text x="'+x(i)+'" y="181" text-anchor="middle">'+label+'</text>';
+      svg+='<rect x="'+(x(i)-239/(period-1))+'" width="'+478/(period-1)+'" y="4" height="154" fill="transparent"><title>'+label+' · '+sent[i]+' sent · '+replies[i]+' replies</title></rect>';
+    });
+    return '<div class="sd-head"><h2>Sales activity</h2><select aria-label="Activity period" id="sdDays">'+[7,14,30].map(n=>'<option value="'+n+'" '+(period===n?'selected':'')+'>Last '+n+' days</option>').join('')+'</select></div><div class="sd-legend"><span>Messages sent <b>'+total(sent)+'</b></span><span>Replies <b>'+total(replies)+'</b></span></div><svg class="sd-plot" viewBox="0 0 540 192" role="img" aria-label="'+labels.map((label,i)=>label+' '+sent[i]+' sent '+replies[i]+' replies').join(', ')+'">'+svg+'</svg>';
+  }
+  function nextDue(r){
+    const due=[r.nextFollowup,...(r.tasks||[]).filter(t=>!t.done).map(t=>t.due)].filter(Boolean).sort()[0];
+    return due?daysSince(due):null;
+  }
+  function renderSales(){
+    const rows=direction==='All'?data:data.filter(r=>leadFlow(r.direction)===direction);
+    const open=rows.filter(r=>stages.slice(1).includes(r.status)),won=rows.filter(r=>r.status==='Converted');
+    const due=rows.filter(needsFollowup).sort((a,b)=>(nextDue(b)??-1)-(nextDue(a)??-1)||leadScore(b)-leadScore(a));
+    const overdue=due.filter(r=>nextDue(r)>0);
+    const buckets=stages.map(s=>rows.filter(r=>r.status===s)),peak=Math.max(1,...buckets.map(a=>a.length));
+    const dirs=['Inbound','Outbound','Unclassified'];
+    const breakdown=dirs.map(d=>data.filter(r=>leadFlow(r.direction)===d).length);
+    let offset=0;
+    const ring=breakdown.map((n,i)=>{const from=offset;offset+=n*100/Math.max(data.length,1);return [colors[0],colors[1],'#aab5cb'][i]+' '+from+'% '+offset+'%'}).join(',');
+    selected=(queue==='Overdue'?overdue:due).slice(0,5);
+    const list=selected.map((r,i)=>{
+      const n=nextDue(r),name=r.name||r.company||'Unnamed prospect';
+      return '<button data-record="'+i+'" class="sd-row"><i class="sd-avatar" style="--h:'+['#ebe8ff','#d9f7f1','#ffe9db','#e1edff','#ffe6ef'][i]+'">'+escapeHtml(initials(name))+'</i><span><b>'+escapeHtml(name)+'</b><small>'+escapeHtml(r.company||r.service||leadFlow(r.direction))+'</small></span><span class="sd-stage">'+escapeHtml(r.status)+'</span><em class="'+(n>0?'late':'')+'">'+(n>0?n+'d overdue':n===0?'Today':'Check in')+'</em>'+icon('next')+'</button>'
+    }).join('');
+    root.innerHTML=`
+    <header class="sd-top"><div><h1>Sales dashboard</h1><p>${labelDate()} <span>·</span> ${due.length?due.length+' follow-up'+(due.length===1?'':'s')+' due':'No follow-ups due'}</p></div>
+    <div class="sd-actions"><button data-act="docs">${icon('folder')}Client workspace</button><button data-act="add">${icon('add')}Add prospect</button></div></header>
+    <div class="sd-filter"><div>${['All',...dirs].map(d=>'<button data-dir="'+d+'" aria-pressed="'+(d===direction)+'">'+(d==='All'?'All leads':d)+'</button>').join('')}</div><button data-act="find">${icon('people')}Find prospect</button></div>
+    <div class="sd-grid">
+    ${card('people','Prospects',rows.length,buckets[0].length+' new prospects','all')}
+    ${card('pipeline','Open pipeline',money(sum(open)),open.length+' active deals','pipe')}
+    ${card('money','Won value',money(sum(won)),won.length+' deals won','won')}
+    ${card('clock','Follow-ups due',due.length,overdue.length+' overdue','due')}
+    </div>
+    <div class="sd-panels">
+    <section class="sd-panel">${graph(rows)}</section>
+    <section class="sd-panel sd-stages">${header('Pipeline stages','pipe','View board')}
+    <div class="sd-bars">${buckets.map((a,i)=>'<button data-stage="'+i+'"><span>'+stages[i]+'</span><i><u style="background:'+['#8192b6','#327bf3','#8354ea','#eb951c','#0a9c86'][i]+';width:'+100*a.length/peak+'%"></u></i><b>'+a.length+'</b></button>').join('')}</div></section>
+    <section class="sd-panel sd-next">${header('Follow-up queue','due','View all')}
+    <div class="sd-tabs">${['Due now','Overdue'].map((s,i)=>'<button aria-pressed="'+(s===queue)+'" data-queue="'+s+'">'+s+' '+[due.length,overdue.length][i]+'</button>').join('')}</div>
+    ${list||'<div class="sd-empty">'+(queue==='Overdue'?'No overdue follow-ups.':'You’re caught up. No follow-ups due.')+'</div>'}</section>
+    <section class="sd-panel sd-mix"><div class="sd-head"><h2>Lead direction</h2><span>All leads</span></div>
+    <div class="sd-ring" style="background:${data.length?'conic-gradient('+ring+')':'#e9edf6'}"><div><strong>${data.length}</strong>Prospects</div></div>
+    ${dirs.map((d,i)=>'<button data-list="'+d+'"><i style="background:'+[colors[0],colors[1],'#aab5cb'][i]+'"></i>'+d+'<b>'+breakdown[i]+'</b>'+icon('next')+'</button>').join('')}
+    </section></div>
+    <div class="sd-foot"><span>${icon('lock')}Records are saved only in this browser.</span><button data-act="backup">${icon('save')}Export backup</button></div>`;
+  }
+  root.addEventListener('change',e=>{if(e.target.id==='sdDays'){period=Number(e.target.value);renderSales();$('sdDays').focus({preventScroll:true})}});
+  root.onclick=e=>{
+    const btn=e.target.closest('button');if(!btn)return;
+    const d=btn.dataset;
+    if(d.dir){direction=d.dir;renderSales();return}
+    if(d.queue){queue=d.queue;renderSales();return}
+    if(d.list)return go('All',d.list);
+    if(d.stage!==undefined)return go(stages[+d.stage],direction);
+    if(d.record!==undefined)return openDetail(selected[+d.record].id);
+    switch(d.act){
+      case 'docs':$('quickClientWorkspace').click();break;
+      case 'add':openAddModal();$('f-direction').value=direction==='All'?'Outbound':direction;break;
+      case 'find':go('All',direction);$('searchInput').focus();break;
+      case 'all':go('All',direction);break;
+      case 'won':go('Converted',direction);break;
+      case 'pipe':go('All',direction,true);break;
+      case 'due':go('followup',direction);break;
+      case 'backup':$('exportJsonBtn').click();break;
+    }
+  };
+  const before=window.renderDashboardOverview;
+  window.renderDashboardOverview=function(){before();renderSales()};
+  renderSales();
+})();
+
+</script>
 <script src="src/lock.js?v=2"></script>
 </body>
 </html>
