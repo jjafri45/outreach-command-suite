@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<link rel="icon" type="image/svg+xml" href="outreach-command-favicon.svg">
-<link rel="stylesheet" href="theme.css?v=20261001">
-<title>Outreach Command v2.7 | Sales Dashboard</title>
+<link rel="icon" type="image/png" href="studio-mark.png">
+
+<title>Outreach | Literary Lab Studio</title>
 <style>
 /* ════════════════════════════════════════════════
    OUTREACH COMMAND — Design System v3
@@ -1388,7 +1388,7 @@ tbody tr:hover{background:#162033;}
 }
 
 </style>
-<link rel="stylesheet" href="theme.css?v=20261001">
+<link rel="stylesheet" href="theme.css?v=studio3">
 </head>
 <body>
 <div class="wrap">
@@ -1396,22 +1396,14 @@ tbody tr:hover{background:#162033;}
 
 <!-- SIDEBAR -->
 <aside class="sidebar">
-  <div class="brand">
-    <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-    <div class="brand-name">Outreach Command <span class="brand-version">v2.6</span></div>
-  </div>
+  <div class="brand"><img src="studio-mark.png" width="34" height="43" alt=""><div class="brand-name">Literary Lab Studio<small>Outreach</small></div></div>
   <nav class="nav" aria-label="Sections">
     <a class="active" href="#" data-page="dashboard"><span class="nav-icon">⌂</span><span class="nav-label">Dashboard</span><span class="nav-badge" id="navBadgeFollowup" style="display:none">0</span></a>
-    <a href="#" data-page="ledger"><span class="nav-icon">▦</span><span class="nav-label">Prospect Ledger</span></a>
+    <a href="#" data-page="ledger"><span class="nav-icon">▦</span><span class="nav-label">Prospects</span></a>
     <a href="#" data-page="pipeline"><span class="nav-icon">☷</span><span class="nav-label">Pipeline</span></a>
-    <a href="#" data-page="dashboard" data-focus="followups"><span class="nav-icon">◷</span><span class="nav-label">Follow-ups</span></a>
-    <a href="#" data-page="messages"><span class="nav-icon">✉</span><span class="nav-label">Messages</span></a>
-    <a href="#" data-page="messages"><span class="nav-icon">▤</span><span class="nav-label">Templates</span></a>
-    <a href="#" data-page="ledger" data-filter-jump="followup"><span class="nav-icon">☑</span><span class="nav-label">Tasks</span></a>
-    <a href="#" data-page="dashboard" data-focus="activity"><span class="nav-icon">▣</span><span class="nav-label">Calendar</span></a>
-    <a href="#" data-page="audit"><span class="nav-icon">◉</span><span class="nav-label">Reports</span></a>
-    <a href="#" data-page="dashboard" data-focus="revenue"><span class="nav-icon">$</span><span class="nav-label">Revenue</span></a>
-    <a href="#" data-page="dashboard" data-focus="hot"><span class="nav-icon">♨</span><span class="nav-label">Hot Leads</span></a>
+    <a href="#" data-page="ledger" data-filter-jump="followup"><span class="nav-icon">◷</span><span class="nav-label">Follow-ups</span></a>
+    <a href="#" data-page="messages"><span class="nav-icon">✉</span><span class="nav-label">Messages &amp; templates</span></a>
+    <a href="#" data-page="audit"><span class="nav-icon">◉</span><span class="nav-label">Activity log</span></a>
     <a href="#" data-page="settings"><span class="nav-icon">⚙</span><span class="nav-label">Settings</span></a>
   </nav>
   <div class="sidebar-section quick-title">Quick Actions</div>
@@ -1422,7 +1414,7 @@ tbody tr:hover{background:#162033;}
     <label class="quick-action" for="importCsvFile"><span>⇧</span>Import Prospects</label>
   </div>
   <div class="sidebar-foot">
-    <div class="privacy-note">🔒 Your outreach data stays on this device.</div>
+    <div class="privacy-note">Saved in this browser. Back up in Settings.</div>
   </div>
 </aside>
 
@@ -1432,10 +1424,10 @@ tbody tr:hover{background:#162033;}
 <!-- ═══ PAGE: DASHBOARD ═══ -->
 <div class="page active" id="page-dashboard">
   <div class="command-topbar">
-    <div class="command-title">Dashboard <span>⌄</span></div>
+    <div class="command-title">Overview</div>
     <div class="command-search">
       <svg class="s-left" width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
-      <input type="text" id="dashboardSearchInput" placeholder="Search prospects...">
+      <input type="text" id="dashboardSearchInput" placeholder="Search the pipeline">
       <svg class="s-right" width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
     </div>
     <div class="command-tools" aria-label="Dashboard shortcuts">
@@ -1447,7 +1439,7 @@ tbody tr:hover{background:#162033;}
 
   <div class="command-metrics">
     <div class="command-card">
-      <div class="metric-top"><span class="metric-icon">▦</span><span>Prospect Ledger</span></div>
+      <div class="metric-top"><span class="metric-icon">▦</span><span>Prospects</span></div>
       <div class="metric-value" id="statTotal">0</div>
       <div class="metric-note up" id="dashTotalNote">▲ active workspace</div>
     </div>
@@ -1577,7 +1569,7 @@ tbody tr:hover{background:#162033;}
 <div class="page" id="page-pipeline">
   <div class="page-header">
     <div class="page-title-block">
-      <div class="page-eyebrow">Outreach Command</div>
+      <div class="page-eyebrow">Literary Lab Studio</div>
       <div class="page-title">Pipeline</div>
       <div class="page-sub">Drag prospects between stages and keep momentum visible.</div>
     </div>
@@ -1592,7 +1584,7 @@ tbody tr:hover{background:#162033;}
 <div class="page" id="page-accounts">
   <div class="page-header">
     <div class="page-title-block">
-      <div class="page-eyebrow">Outreach Command</div>
+      <div class="page-eyebrow">Literary Lab Studio</div>
       <div class="page-title">Company Accounts</div>
       <div class="page-sub">Group contacts by company and see account-level pipeline.</div>
     </div>
@@ -1613,8 +1605,8 @@ tbody tr:hover{background:#162033;}
 <div class="page" id="page-ledger">
   <div class="page-header">
     <div class="page-title-block">
-      <div class="page-eyebrow">Outreach Command</div>
-      <div class="page-title">Prospect Ledger</div>
+      <div class="page-eyebrow">Literary Lab Studio</div>
+      <div class="page-title">Prospects</div>
       <div class="page-sub">All prospects. Click a row to view or edit.</div>
     </div>
     <div class="top-actions">
@@ -1686,7 +1678,7 @@ tbody tr:hover{background:#162033;}
 <div class="page" id="page-audit">
   <div class="page-header">
     <div class="page-title-block">
-      <div class="page-eyebrow">Outreach Command</div>
+      <div class="page-eyebrow">Literary Lab Studio</div>
       <div class="page-title">Audit Log</div>
       <div class="page-sub">Local history of important CRM changes.</div>
     </div>
@@ -1701,7 +1693,7 @@ tbody tr:hover{background:#162033;}
 <div class="page" id="page-messages">
   <div class="page-header">
     <div class="page-title-block">
-      <div class="page-eyebrow">Outreach Command</div>
+      <div class="page-eyebrow">Literary Lab Studio</div>
       <div class="page-title">Message Templates</div>
       <div class="page-sub">Edit inline. Copy and send manually. Supports {firstName}, {company}, {service}.</div>
     </div>
@@ -1735,7 +1727,7 @@ tbody tr:hover{background:#162033;}
 <div class="page" id="page-settings">
   <div class="page-header">
     <div class="page-title-block">
-      <div class="page-eyebrow">Outreach Command</div>
+      <div class="page-eyebrow">Literary Lab Studio</div>
       <div class="page-title">Settings & Backup</div>
       <div class="page-sub">Manage your data. Export a backup regularly.</div>
     </div>
@@ -1787,7 +1779,7 @@ tbody tr:hover{background:#162033;}
 </div>
 
 <footer>
-  Outreach Command v2.7 by Zorq Studio &nbsp;·&nbsp; <a id="supportEmailLink" href="#" style="color:var(--coral);text-decoration:none;"></a> &nbsp;·&nbsp; <button class="footer-link" id="termsPrivacyBtn" type="button">Terms and Privacy</button>
+  Literary Lab Studio · Outreach &nbsp;·&nbsp; <a id="supportEmailLink" href="#" style="color:var(--coral);text-decoration:none;"></a> &nbsp;·&nbsp; <button class="footer-link" id="termsPrivacyBtn" type="button">Terms and Privacy</button>
 </footer>
 </main>
 </div>
@@ -2050,39 +2042,9 @@ tbody tr:hover{background:#162033;}
 ═══════════════════════════════════════════════ -->
 <div id="onboardOverlay" class="onboard-overlay" style="display:none;">
   <div class="onboard-box">
-    <div class="onboard-logo">
-      <div class="brand-mark" style="width:22px;height:22px;"><span></span><span></span><span></span><span></span></div>
-      <span style="font-weight:800;font-size:18px;color:#1f1b18;">Outreach Command</span>
-      <span style="font-size:11px;color:#a09484;margin-left:4px;">v2.7</span>
-    </div>
-    <div class="onboard-title">Welcome, let's get you set up 👋</div>
-    <div class="onboard-sub">Your data is stored in this browser. AI chat and Gmail sync only send data when you turn them on.</div>
-    <div class="onboard-steps">
-      <div class="onboard-step">
-        <div class="onboard-step-num">1</div>
-        <div class="onboard-step-body"><strong>Add prospects</strong> — anyone you plan to reach out to. Assign them a Status as you progress.</div>
-      </div>
-      <div class="onboard-step">
-        <div class="onboard-step-num">2</div>
-        <div class="onboard-step-body"><strong>Status pipeline:</strong> New → Contacted → Replied → Interested → Proposal Sent → Converted → Not Interested</div>
-      </div>
-      <div class="onboard-step">
-        <div class="onboard-step-num">3</div>
-        <div class="onboard-step-body"><strong>Hook</strong> = the type of opening message you used (e.g. Warm check-in, Value-first, Direct). Used to track which message style gets more replies.</div>
-      </div>
-      <div class="onboard-step">
-        <div class="onboard-step-num">4</div>
-        <div class="onboard-step-body"><strong>Log activities</strong> on each prospect — messages sent, replies received, follow-ups, calls, notes. The dashboard tracks everything automatically.</div>
-      </div>
-    </div>
-    <div class="onboard-warn">
-      <strong>⚠️ DATA STORAGE — READ THIS</strong>
-      Your data is saved inside <strong>this browser only</strong>. Opening this file in Chrome, Firefox, or Edge gives each a separate database — they do not share data. Clearing browser history or site data will permanently erase everything.<br><br>
-      Go to <strong>Settings → Export Backup (JSON)</strong> regularly and keep the file safe. That is your only recovery option.
-    </div>
-    <div class="onboard-actions">
-      <button class="btn btn-primary" id="onboardKeep">Explore with sample data →</button>
-      <button class="btn" id="onboardClear">Start fresh (clear sample data)</button>
+    <div class="onboard-logo"><img src="studio-mark.png" width="34" height="43" alt=""><div class="brand-name">Literary Lab Studio<small>Outreach</small></div></div><div class="onboard-title">Your outreach workspace</div><div class="onboard-sub">Add prospects, schedule follow-ups and track replies. Open Client Workspace for proposals, contracts and invoices.</div><div class="onboard-warn">Records stay in this browser. Export a backup in Settings before switching devices or clearing site data.</div><div class="onboard-actions">
+      <button class="btn btn-primary" id="onboardKeep">Explore sample records</button>
+      <button class="btn" id="onboardClear">Start without samples</button>
     </div>
   </div>
 </div>
@@ -2190,7 +2152,6 @@ const CUSTOM_FIELDS_KEY  = 'oc_custom_fields_v1';
 const AUDIT_KEY          = 'oc_audit_log_v1';
 const LAST_BACKUP_KEY    = window.OutreachCommand.config.LAST_BACKUP_KEY;
 const BOT_API_KEY        = 'oc_command_bot_api_key_v1';
-const BOT_LAST_DAILY_KEY = 'oc_personal_bot_last_daily_v1';
 const BOT_CHAT_KEY       = 'oc_personal_bot_chat_v1';
 const BOT_MODELS         = ['gemini-3.8-flash','gemini-3.7-flash','gemini-3.6-flash','gemini-3.5-flash-lite','gemini-2.5-flash-lite'];
 
@@ -4272,7 +4233,7 @@ function showPage(name){
   const pg=document.getElementById('page-'+name);
   if(pg) pg.classList.add('active');
   document.querySelectorAll('.nav a').forEach(a=>{
-    a.classList.toggle('active',a.dataset.page===name);
+    a.classList.toggle('active',a.dataset.page===name && !a.dataset.filterJump);
   });
   if(name==='audit'){renderAuditLog();}
   if(name==='dashboard'){renderDashboardOverview();renderActivityChart();}
@@ -4287,6 +4248,7 @@ document.querySelectorAll('[data-page]').forEach(el=>{
   el.addEventListener('click',e=>{
     e.preventDefault();
     showPage(el.dataset.page);
+    if(el.dataset.page==='ledger'&&!el.dataset.filterJump)setActiveFilter('all');
     if(el.dataset.filterJump){
       setActiveFilter(el.dataset.filterJump);
       showPage('ledger');
@@ -4593,16 +4555,6 @@ function renderBotChat(){
   wrap.scrollTop=wrap.scrollHeight;
 }
 
-function maybeOpenDailyBot(){
-  try{
-    const last=localStorage.getItem(BOT_LAST_DAILY_KEY)||'';
-    const day=today();
-    if(last!==day){
-      localStorage.setItem(BOT_LAST_DAILY_KEY,day);
-      setTimeout(openBotPanel,700);
-    }
-  }catch(e){}
-}
 
 function botProspectContext(){
   return data.map(row=>({
@@ -5077,7 +5029,7 @@ function initBotAssistant(){
   });
   refreshBotGreeting();
   renderBotChat();
-  maybeOpenDailyBot();
+
 }
 
 // ═══════════════════════════════════════════════
@@ -5658,7 +5610,7 @@ input.tag-color-input{width:30px;height:20px;padding:0;border:none;background:no
 <div class="page" id="page-today">
   <div class="page-header">
     <div class="page-title-block">
-      <div class="page-eyebrow">Outreach Command</div>
+      <div class="page-eyebrow">Literary Lab Studio</div>
       <div class="page-title">Today's Focus</div>
       <div class="page-sub">Follow-ups due, tasks to complete, and your daily intention.</div>
     </div>
@@ -5686,7 +5638,7 @@ input.tag-color-input{width:30px;height:20px;padding:0;border:none;background:no
 <div class="page" id="page-gmail">
   <div class="page-header">
     <div class="page-title-block">
-      <div class="page-eyebrow">Outreach Command</div>
+      <div class="page-eyebrow">Literary Lab Studio</div>
       <div class="page-title">Gmail Sync</div>
       <div class="page-sub">Auto-read your Gmail threads and update prospect statuses. Free via Google Apps Script.</div>
     </div>
@@ -5860,7 +5812,7 @@ function v27ShowPage(name){
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
   const target = document.getElementById('page-'+name);
   if(target) target.classList.add('active');
-  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.page===name));
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.page===name && !a.dataset.filterJump));
   if(name==='today')    renderTodayPage();
   if(name==='gmail')    renderGmailPage();
   if(name==='dashboard'){
@@ -7610,44 +7562,37 @@ Return JSON only:
       clientName:row.name||'',company:row.company||'',email:row.email||'',
       projectTitle:row.service||'Professional services',value:row.dealValue||''
     });
-    return tool.path+'?'+params.toString();
+    return tool.path+(tool.key==='invoice'?'#':'?')+params.toString();
   }
   function openWorkspace(tool,row){
     const win=window.open(workspaceUrl(tool,row),'_blank');
     if(!win) window.location.href=workspaceUrl(tool,row);
   }
   function openWorkspaceHub(){
+    closeBotPanel();
     document.getElementById('clientWorkspaceHub')?.remove();
     const candidates=(Array.isArray(data)?data:[]).filter(row=>row.name||row.company);
     const hub=document.createElement('div');
     hub.id='clientWorkspaceHub';hub.className='modal-overlay open client-workspace-overlay';
-    hub.innerHTML=`<section class="modal" role="dialog" aria-modal="true" aria-label="Client Workspace"><div class="modal-head"><div><div class="modal-title">Client Workspace</div><div class="client-workspace-sub">Select a prospect once, then create every client document from one place.</div></div><button type="button" class="modal-close" data-close-workspace aria-label="Close">×</button></div><div class="modal-body"><label class="form-label" for="workspaceProspect">1. Choose a prospect</label><select id="workspaceProspect" class="form-select">${candidates.length?candidates.map(row=>`<option value="${row.id}">${escapeHtml(row.name||'Unnamed prospect')}${row.company?' · '+escapeHtml(row.company):''}</option>`).join(''):'<option value="">No prospects yet — add one first.</option>'}</select><div class="workspace-step-label">2. Choose what to create</div><div class="workspace-actions">${tools.map(tool=>`<button type="button" class="workspace-action" data-hub-tool="${tool.key}" ${candidates.length?'':'disabled'}><span>${tool.icon}</span><strong>${tool.label.replace('Create ','')}</strong><small>${tool.key==='proposal'?'Outline the scope and price':'contract'===tool.key?'Turn the agreement into a contract':'Send a polished payment request'}</small></button>`).join('')}</div><div class="client-workspace-sub">Recommended order: Proposal → Contract → Invoice. Your selected prospect’s details are pre-filled in every tool.</div></div></section>`;
+    hub.innerHTML=`<section class="modal" role="dialog" aria-modal="true" aria-label="Client Workspace"><div class="modal-head"><div><div class="modal-title">Client Workspace</div><div class="client-workspace-sub">Choose a client to fill in their details automatically.</div></div><button type="button" class="modal-close" data-close-workspace aria-label="Close">×</button></div><div class="modal-body"><label class="form-label" for="workspaceProspect">1. Choose a prospect</label><select id="workspaceProspect" class="form-select">${candidates.length?candidates.map(row=>`<option value="${escapeHtml(String(row.id))}">${escapeHtml(row.name||'Unnamed prospect')}${row.company?' · '+escapeHtml(row.company):''}</option>`).join(''):'<option value="">New client</option>'}</select><div class="workspace-step-label">2. Choose what to create</div><div class="workspace-actions">${tools.map(tool=>`<button type="button" class="workspace-action" data-hub-tool="${tool.key}" ${candidates.length||tool.key==='invoice'?'':'disabled'}><span>${tool.icon}</span><strong>${tool.label.replace('Create ','')}</strong><small>${tool.key==='proposal'?'Outline the scope and price':'contract'===tool.key?'Turn the agreement into a contract':'Review charges and save a PDF'}</small></button>`).join('')}</div><div class="client-workspace-sub">Review the details before sharing. Documents open in a new tab.</div></div></section>`;
     document.body.appendChild(hub);
     hub.querySelector('[data-close-workspace]')?.addEventListener('click',()=>hub.remove());
     hub.addEventListener('click',event=>{if(event.target===hub)hub.remove();});
-    hub.querySelectorAll('[data-hub-tool]').forEach(btn=>btn.addEventListener('click',()=>{const row=data.find(item=>String(item.id)===hub.querySelector('#workspaceProspect').value);if(row)openWorkspace(tools.find(tool=>tool.key===btn.dataset.hubTool),row);}));
-  }
-  function renderClientWorkspace(row){
-    return;
-    const pane=document.getElementById('pane-info');
-    if(!pane||!row) return;
-    document.getElementById('clientWorkspaceCard')?.remove();
-    const card=document.createElement('section');
-    card.id='clientWorkspaceCard';card.className='client-workspace-card';
-    card.innerHTML=`<div class="client-workspace-head"><div><div class="client-workspace-title">Client Workspace</div><div class="client-workspace-sub">Send ${escapeHtml(row.name||'this prospect')} to a proposal, contract, or invoice with their CRM details already filled in.</div></div><span class="gmail-ai-pill">Connected</span></div><div class="client-workspace-flow">${tools.map(tool=>`<button type="button" class="btn btn-sm" data-client-tool="${tool.key}">${tool.icon} ${tool.label}</button>`).join('')}</div>`;
-    pane.appendChild(card);
-    card.querySelectorAll('[data-client-tool]').forEach(btn=>btn.addEventListener('click',()=>openWorkspace(tools.find(tool=>tool.key===btn.dataset.clientTool),row)));
-  }
-  const priorRenderDetailInfo=window.renderDetailInfo;
-  if(typeof priorRenderDetailInfo==='function'){
-    window.renderDetailInfo=function(row){priorRenderDetailInfo.apply(this,arguments);renderClientWorkspace(row);};
+    hub.querySelectorAll('[data-hub-tool]').forEach(btn=>btn.addEventListener('click',()=>{const row=data.find(item=>String(item.id)===hub.querySelector('#workspaceProspect').value);if(row)openWorkspace(tools.find(tool=>tool.key===btn.dataset.hubTool),row);else if(btn.dataset.hubTool==='invoice')window.open('tools/invoice-generator.html','_blank');}));
   }
   const commandTools=document.querySelector('.command-tools');
   if(commandTools&&!document.getElementById('quickClientWorkspace')){
     const button=document.createElement('button');
-    button.id='quickClientWorkspace';button.className='top-workspace-button';button.type='button';button.innerHTML='✦ Client Workspace';
+    button.id='quickClientWorkspace';button.className='top-workspace-button';button.type='button';button.textContent='Client Workspace';
     button.addEventListener('click',openWorkspaceHub);
     commandTools.appendChild(button);
+    const shortcut=button.cloneNode(true);
+    shortcut.id='navWorkspace';
+    shortcut.addEventListener('click',openWorkspaceHub);
+    document.querySelector('.nav').after(shortcut);
+    document.querySelector('.nav [data-filter-jump]').addEventListener('click',e=>{
+      document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a===e.currentTarget));
+    });
   }
 })();
 </script>
