@@ -324,6 +324,13 @@
     }
 
     .preview-paper {
+      /* Keep printed invoices independent of the workspace colour theme. */
+      --ink: #0f172a;
+      --ink-soft: #333333;
+      --accent: #5637cf;
+      --paper: #ffffff;
+      color: var(--ink);
+      color-scheme: light;
       width: 100%;
       max-width: 900px;
       margin: 0 auto;
